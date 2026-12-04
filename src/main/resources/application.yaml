@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: agentic-sql-assistant
+  datasource:
+    url: jdbc:postgresql://localhost:5432/agentic_sql_db
+    username: postgres
+    password: ${DB_PASSWORD}
+  ai:
+    openai:
+      api-key: ${GROQ_API_KEY}
+      base-url: https://api.groq.com/openai
+      chat:
+        options:
+          model: llama-3.3-70b-versatile
+          temperature: 0.1
