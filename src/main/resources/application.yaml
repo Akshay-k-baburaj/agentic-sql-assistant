@@ -1,15 +1,32 @@
 spring:
   application:
     name: agentic-sql-assistant
+  security:
+    user:
+      name: ${APP_USERNAME:admin}
+      password: ${APP_PASSWORD:dev-password}
   datasource:
-    url: jdbc:postgresql://localhost:5432/agentic_sql_db
-    username: postgres
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/agentic_sql_db}
+    username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD}
+  sql:
+    init:
+      mode: ${SQL_INIT_MODE:never}
   ai:
     openai:
       api-key: ${GROQ_API_KEY}
-      base-url: https://api.groq.com/openai
+      base-url: https://api.groq.com/openai/v1
       chat:
         options:
-          model: llama-3.3-70b-versatile
+          model: ${GROQ_MODEL:openai/gpt-oss-120b}
           temperature: 0.1
+
+app:
+  db:
+    schema: ${APP_DB_SCHEMA:}
+
+springdoc:
+  api-docs:
+    enabled: ${SWAGGER_ENABLED:false}
+  swagger-ui:
+    enabled: ${SWAGGER_ENABLED:false}
